@@ -1,15 +1,21 @@
 'use client';
 
-export const dynamic = 'force-dynamic';
-
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { SlidersHorizontal, Grid3X3, LayoutList, Search } from 'lucide-react';
+import { SlidersHorizontal, Grid3X3, LayoutList, Search, Loader2 } from 'lucide-react';
 import ProductCard from '@/components/shop/ProductCard';
 import { Product } from '@/types';
 import api from '@/lib/api';
 
 export default function ShopPage() {
+    return (
+        <Suspense fallback={<div className="min-h-screen flex items-center justify-center pt-20"><Loader2 className="w-8 h-8 text-primary animate-spin" /></div>}>
+            <ShopContent />
+        </Suspense>
+    );
+}
+
+function ShopContent() {
     const searchParams = useSearchParams();
     const [products, setProducts] = useState<Product[]>([]);
     const [loading, setLoading] = useState(true);
